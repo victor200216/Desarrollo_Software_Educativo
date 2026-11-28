@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aritmética Interactiva · I.E. Sagrado Corazón de Jesús</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6dc;--bg2:#fffbee;--card:#fff;--ink:#17507f;--mute:#7b8794;--red:#d92b45;--red-d:#a81d33;--blue:#2aa3d6;--yellow:#f2c230;--green:#86ae35;--line:#e6edf3;--soft:#f1f7fb;--shadow:0 10px 30px rgba(23,80,127,.12);--fs:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d2a3a;--bg2:#22324a;--card:#2a3b52;--ink:#e8f2fb;--mute:#a7b6c6;--line:#3a4d66;--soft:#243449;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d2a3a;--bg2:#22324a;--card:#2a3b52;--ink:#e8f2fb;--mute:#a7b6c6;--line:#3a4d66;--soft:#243449;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;font-size:var(--fs);color:var(--ink);background:radial-gradient(circle at 85% 80%,rgba(42,163,214,.18) 0 18%,transparent 19%),radial-gradient(circle at 0 100%,rgba(242,194,48,.22) 0 14%,transparent 15%),linear-gradient(160deg,var(--bg2),var(--bg));min-height:100vh}
+h1,h2,h3,.disp{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
+button,select{font:inherit;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;background:none;text-align:left;padding:0}
+.brand small{display:block;font-size:.62em;font-weight:800;color:var(--red);letter-spacing:.04em}
+.brand b{font-size:.95em;color:var(--ink)}
+.pill{background:var(--card);border-radius:12px;padding:7px 12px;font-weight:800;font-size:.8em;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+.who{background:var(--card);border-radius:14px;padding:6px 12px 6px 6px;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center;font-weight:800}
+.av{width:30px;height:30px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:26px}
+.btn{background:var(--red);color:#fff;border-radius:14px;padding:13px 22px;font-weight:800;box-shadow:0 5px 0 var(--red-d);transition:transform .12s,box-shadow .12s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red-d)}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--blue) inset,0 5px 0 var(--line)}
+.btn.small{padding:8px 14px;font-size:.82em;border-radius:10px;box-shadow:none}
+.btn.block{width:100%;margin-top:14px}
+.tag{display:inline-block;background:#fdeea6;color:#6b5400;border-radius:99px;padding:5px 12px;font-weight:800;font-size:.75em}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6.5vw,3.6rem);margin:14px 0}
+.hero p{color:var(--mute);font-weight:700}
+label{display:block;font-weight:800;font-size:.8em;margin:12px 0 5px}
+input,select{width:100%;font:inherit;font-weight:700;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+input:focus,select:focus{border-color:var(--blue);outline:0}
+.err{color:var(--red);font-weight:800;font-size:.85em;min-height:1.3em;margin-top:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.center{text-align:center}
+.rank li{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:800;list-style:none}
+.rank ul{padding:0;margin:0}
+.rank .n{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+.op{height:210px;border-radius:24px;padding:18px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;position:relative;transition:transform .15s}
+.op:hover{transform:translateY(-6px) rotate(-1deg)}
+.op .sym{position:absolute;top:18px;left:18px;font-size:2.6rem;font-family:"Baloo 2";font-weight:800}
+.op h3{font-size:1.5rem}.op span{font-size:.85em;font-weight:700;opacity:.9}
+.mascot{display:block;margin:0 auto}
+.bubble{background:var(--card);border-radius:14px;padding:8px 14px;box-shadow:var(--shadow);font-weight:800;font-size:.85em}
+.bubble small{display:block;color:var(--mute);font-weight:700}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-radius:24px;padding:10px;background:var(--tone)}
+.guide>div{background:var(--card);border-radius:18px;padding:20px}
+.bigsym{width:70px;height:70px;border-radius:18px;background:var(--tone);color:#fff;display:grid;place-items:center;font-size:2.6rem;font-family:"Baloo 2";font-weight:800;flex:none}
+.eq{font-family:"Baloo 2";font-size:2.2rem;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eq i{font-style:normal;border:3px solid var(--tone);border-radius:12px;padding:0 12px}
+.step{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:11px;margin:10px 0;font-weight:800}
+.step b{background:var(--tone);color:#fff;border-radius:8px;width:26px;height:26px;display:grid;place-items:center;flex:none}
+.tip{background:#fff3c4;color:#5a4700;border-radius:12px;padding:10px;font-weight:700;font-size:.85em;margin-top:12px}
+.prog{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.bar{flex:1;height:12px;background:var(--line);border-radius:9px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--yellow));border-radius:9px;transition:width .5s}
+.q{max-width:520px;margin:0 auto;text-align:center;position:relative}
+.q .chip{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;border-radius:10px;padding:5px 16px;font-weight:800;font-size:.8em}
+.q .eq{justify-content:center;font-size:clamp(2.4rem,9vw,3.6rem);color:var(--ink);margin:14px 0}
+.q .eq i{border:3px dashed var(--blue);color:var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{background:var(--card);border-radius:12px;padding:14px 0;font-family:"Baloo 2";font-size:1.5rem;font-weight:800;color:var(--ink);box-shadow:0 0 0 2px var(--line) inset,0 4px 0 var(--line);transition:.15s}
+.opt:hover:not(:disabled){box-shadow:0 0 0 2px var(--blue) inset,0 4px 0 var(--blue)}
+.opt.ok{background:var(--green);color:#fff;animation:pop .35s}
+.opt.bad{background:#ffe3e7;color:var(--red);animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.12)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:1.5em;font-weight:800;margin-top:12px}.fb.ok{color:var(--green)}.fb.bad{color:var(--red)}
+.side{display:grid;grid-template-columns:200px 1fr 200px;gap:18px;align-items:start}
+.note{background:var(--card);border-radius:14px;padding:12px;box-shadow:var(--shadow);font-weight:800;font-size:.85em;margin-bottom:10px}
+.note small{display:block;color:var(--mute);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:480px;margin:18px auto}
+.stat{background:var(--soft);border-radius:14px;padding:12px;font-weight:800}.stat b{font-size:1.6rem;display:block;font-family:"Baloo 2"}
+.lvl{background:linear-gradient(120deg,#17507f,#1f6fa5);color:#fff;border-radius:22px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.lvl .badge{width:80px;height:80px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:"Baloo 2";font-size:2.4rem;border:4px solid #fff}
+.lvl .bar{background:rgba(255,255,255,.25)}
+.kpi{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 14px;text-align:center;font-weight:800}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.mini{border-radius:18px;background:var(--card);box-shadow:var(--shadow);padding:16px;border-top:6px solid var(--tone)}
+.mini .btn{padding:9px;width:100%;margin-top:12px;font-size:.8em;background:var(--tone);box-shadow:none}
+.prof{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.card.blue{background:linear-gradient(160deg,#17507f,#1b6597);color:#fff;text-align:center}
+.card.blue .av{width:90px;height:90px;border-radius:26px;font-size:3rem;margin:0 auto 12px}
+.avs{display:flex;gap:10px;margin-top:12px}.avs button{width:54px;height:54px;border-radius:14px;background:var(--soft);font-weight:800;font-size:1.1rem;border:2px solid var(--line)}.avs .on{border-color:var(--red);background:#ffe9ec;color:var(--red)}
+.info div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}
+.sw{width:50px;height:28px;border-radius:99px;background:#c9d2da;position:relative;transition:.2s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--green)}.sw.on::after{left:25px}
+.set{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;padding:12px 0;font-weight:800;border-bottom:1px solid var(--line)}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.sizes button{background:var(--soft);border-radius:12px;padding:14px;color:var(--ink);font-weight:800;border:2px solid transparent}.sizes .on{border-color:var(--green);background:#eef6dc;color:#2f4a0a}
+.prev{background:linear-gradient(160deg,#17507f,#1b6597);color:#fff;border-radius:22px;padding:24px;text-align:center}.prev .av{width:56px;height:56px;margin:0 auto 10px;font-size:1.4rem}
+.back{background:var(--card);width:38px;height:38px;border-radius:12px;box-shadow:var(--shadow);font-weight:800;color:var(--ink);display:grid;place-items:center}
+.pg{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+
+/* ---- Estilos del Módulo Docente ---- */
+.doc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;flex-wrap:wrap}
+.doc-sort-group{display:flex;gap:8px;align-items:center}
+.doc-sort-group select{padding:8px 12px;font-size:.88em;width:auto}
+.doc-table-wrap{overflow-x:auto;background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin-top:14px}
+.doc-table{width:100%;border-collapse:collapse;text-align:left}
+.doc-table th{background:var(--soft);color:var(--ink);padding:14px 18px;font-weight:800;font-size:.85em;border-bottom:2px solid var(--line)}
+.doc-table td{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700}
+.doc-table tr:hover td{background:rgba(42,163,214,.04)}
+.badge-doc{background:var(--soft);color:var(--ink);padding:4px 10px;border-radius:8px;font-weight:800;font-size:.82em;display:inline-block}
+
+/* Modal de detalle de estudiante */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(23,80,127,.55);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:center;padding:16px;z-index:9999;animation:in .2s ease}
+.modal-card{background:var(--card);border-radius:24px;width:100%;max-width:760px;max-height:90vh;overflow-y:auto;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative}
+.modal-close{position:absolute;top:20px;right:20px;background:var(--soft);border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font-weight:800;color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:820px){.hero,.guide,.prof,.side{grid-template-columns:1fr}.ops,.grid4{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr 1fr}.side>:first-child,.side>:last-child{order:3}.q{margin-top:30px}.doc-toolbar{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// ---- Constantes Pedagógicas ----
+const OPS = {
+  suma: { n: "Suma", s: "+", c: "#d92b45", d: "Unimos cantidades", def: "Sumar es unir dos o más cantidades para descubrir cuánto hay en total.", ex: "24 + 13 = ", r: "37", steps: ["Alinea las unidades y las decenas.", "Suma primero las unidades.", "Después suma las decenas."], tip: "Puedes usar tus dedos, dibujos o fichas para comprobar tu resultado." },
+  resta: { n: "Resta", s: "−", c: "#2aa3d6", d: "Encontramos la diferencia", def: "Restar es quitar una cantidad para encontrar la diferencia entre dos números.", ex: "46 − 12 = ", r: "34", steps: ["Alinea cada cifra en su lugar.", "Resta primero las unidades.", "Continúa con las decenas."], tip: "Si la unidad de arriba es menor, pide prestada una decena." },
+  multiplicacion: { n: "Multiplicación", s: "×", c: "#e0ae1b", d: "Sumamos varias veces", def: "Multiplicar es sumar el mismo número varias veces de una forma más rápida.", ex: "4 × 3 = ", r: "12", steps: ["Identifica cuántos grupos hay.", "Mira cuántos elementos tiene cada grupo.", "Suma los grupos iguales."], tip: "Aprende las tablas poco a poco, practicando cada día." },
+  division: { n: "División", s: "÷", c: "#86ae35", d: "Repartimos en partes", def: "Dividir es repartir una cantidad en grupos iguales, sin que sobre nada.", ex: "12 ÷ 3 = ", r: "4", steps: ["Observa la cantidad total.", "Identifica cuántos grupos necesitas.", "Reparte la misma cantidad en cada grupo."], tip: "Piensa: ¿qué número multiplicado por el divisor da el total?" }
+};
+
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+function makeQ(k) {
+  let a, b, r, t, h;
+  if (k === "suma") {
+    a = rnd(11, 49); b = rnd(11, 49); r = a + b; t = `${a} + ${b}`;
+    h = `Suma ${a} + ${b - b % 10}, y después añade ${b % 10}.`;
+  } else if (k === "resta") {
+    a = rnd(50, 99); b = rnd(11, a - 10); r = a - b; t = `${a} − ${b}`;
+    h = `Resta primero ${b - b % 10} y luego resta ${b % 10}.`;
+  } else if (k === "multiplicacion") {
+    a = rnd(3, 9); b = rnd(3, 9); r = a * b; t = `${a} × ${b}`;
+    h = `Piensa en sumar ${b} veces el número ${a}.`;
+  } else {
+    b = rnd(2, 9); r = rnd(2, 9); a = b * r; t = `${a} ÷ ${b}`;
+    h = `¿Qué número multiplicado por ${b} da como resultado ${a}?`;
+  }
+  const s = new Set([r]);
+  while (s.size < 4) {
+    const d = r + rnd(-6, 6);
+    if (d >= 0 && d !== r) s.add(d);
+  }
+  return {
+    t, r, h,
+    o: [...s].sort((x, y) => x - y),
+    msg: {
+      suma: `¡Genial! ${t.replace("+", "más")} es igual a ${r}.`,
+      resta: `¡Muy bien! ${t.replace("−", "menos")} es igual a ${r}.`,
+      multiplicacion: `¡Genial! ${t.split(" × ")[0]} grupos de ${t.split(" × ")[1]} forman ${r}.`,
+      division: `¡Excelente! ${a} repartido en ${b} grupos es igual a ${r}.`
+    }[k]
+  };
+}
+
+// ---- Estado Local de Preferencias (Dispositivo) ----
+let prefs = loadPrefs();
+function loadPrefs() {
+  try {
+    const p = JSON.parse(localStorage.getItem("ai_prefs"));
+    if (p) return p;
+  } catch (e) {}
+  return { audio: true, music: false, size: "m" };
+}
+function savePrefs() {
+  try { localStorage.setItem("ai_prefs", JSON.stringify(prefs)); } catch (e) {}
+}
+
+// ---- Estado Global de Sesión y Datos de la API ----
+let token = sessionStorage.getItem("ai_token") || null;
+let rol = sessionStorage.getItem("ai_rol") || null; // "estudiante" o "docente"
+let user = null; // Estudiante o Docente autenticado
+let rankingList = [];
+let docenteEstudiantes = [];
+let docenteOrden = "puntos";
+let docenteDir = "desc";
+let estudianteDetalle = null;
+let modalDetalleActivo = false;
+
+let view = "login";
+let op = null;
+let Q = null;
+
+const app = document.getElementById("app");
+
+// ---- Cliente API REST ----
+async function api(url, opts = {}) {
+  const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  const res = await fetch(url, { ...opts, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (res.status === 401 && view !== "login" && view !== "docente_login") {
+      logout();
+      throw new Error("Tu sesión ha vencido. Por favor inicia sesión de nuevo.");
+    }
+    throw new Error(data.error || "Ocurrió un error inesperado.");
+  }
+  return data;
+}
+
+// ---- Audio y Accesibilidad ----
+function snd(f = 660, d = 0.15) {
+  if (!prefs.audio) return;
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.frequency.value = f;
+    g.gain.value = 0.08;
+    o.connect(g);
+    g.connect(c.destination);
+    o.start();
+    o.stop(c.currentTime + d);
+  } catch (e) {}
+}
+
+let mus = null;
+function toggleMusic() {
+  if (prefs.music && !mus) {
+    try {
+      const c = new (window.AudioContext || window.webkitAudioContext)();
+      const g = c.createGain();
+      g.gain.value = 0.025;
+      g.connect(c.destination);
+      const n = [262, 330, 392, 330];
+      let i = 0;
+      mus = setInterval(() => {
+        const o = c.createOscillator();
+        o.frequency.value = n[i++ % 4];
+        o.connect(g);
+        o.start();
+        o.stop(c.currentTime + 0.4);
+      }, 600);
+    } catch (e) {}
+  } else if (!prefs.music && mus) {
+    clearInterval(mus);
+    mus = null;
+  }
+}
+
+function applySize() {
+  document.documentElement.style.setProperty("--fs", { s: "14px", m: "16px", l: "19px" }[prefs.size]);
+}
+
+// ---- Componentes Visuales ----
+const crest = `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 5v11c0 9-6 16-15 20C11 34 5 27 5 18V7z" fill="#d92b45"/><path d="M20 6l11 3.6V18c0 6.5-4.4 11.6-11 14.6C13.4 29.6 9 24.5 9 18V9.6z" fill="#fff"/><circle cx="20" cy="17" r="6" fill="#f2c230"/><path d="M20 11v12M14 17h12" stroke="#d92b45" stroke-width="2.5"/></svg>`;
+
+const mascot = (w = 150) => `<svg class="mascot" width="${w}" viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="144" rx="38" ry="5" fill="rgba(0,0,0,.1)"/><rect x="28" y="84" width="64" height="52" rx="16" fill="#d92b45" stroke="#17507f" stroke-width="3"/><rect x="42" y="96" width="36" height="34" rx="8" fill="#f2c230" stroke="#17507f" stroke-width="3"/><rect x="50" y="104" width="20" height="6" rx="3" fill="#fff"/><circle cx="60" cy="52" r="34" fill="#ffc99b" stroke="#17507f" stroke-width="3"/><path d="M24 50c0-26 20-34 38-34s34 10 34 34c-10-8-18-16-24-20-8 12-30 18-48 20z" fill="#2a7dd1" stroke="#17507f" stroke-width="3"/><circle cx="48" cy="56" r="4" fill="#17507f"/><circle cx="72" cy="56" r="4" fill="#17507f"/><path d="M50 68q10 9 20 0" stroke="#17507f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+
+function header() {
+  if (rol === "docente") {
+    return `<header class="top">
+      <button class="brand" onclick="go('docente_panel')" aria-label="Inicio">
+        ${crest}
+        <span><small>INSTITUCIÓN EDUCATIVA</small><b>I.E. Sagrado Corazón de Jesús</b></span>
+      </button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="pill">👨‍🏫 Docente: ${user ? user.nombre + " " + user.apellido : "Profesor"}</span>
+        <button class="btn alt small" onclick="logout()" style="color:var(--red)">Cerrar sesión</button>
+      </div>
+    </header>`;
+  }
+
+  return `<header class="top">
+    <button class="brand" onclick="go('${user ? "home" : "login"}')" aria-label="Inicio">
+      ${crest}
+      <span><small>INSTITUCIÓN EDUCATIVA</small><b>I.E. Sagrado Corazón de Jesús</b></span>
+    </button>
+    ${user ? `
+      <div style="display:flex;gap:8px">
+        <button class="pill" onclick="go('logros')">🏅 Mis logros</button>
+        <button class="who" onclick="go('perfil')">
+          <span class="av">${user.avatar || user.nombre[0].toUpperCase()}</span>
+          <span>${user.nombre}</span>
+        </button>
+      </div>
+    ` : `
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="pill">Aritmética interactiva</span>
+      </div>
+    `}
+  </header>`;
+}
+
+function go(v, o) {
+  view = v;
+  if (o) op = o;
+  render();
+  window.scrollTo(0, 0);
+  if (v === "login") cargarRanking();
+  if (v === "docente_panel") cargarEstudiantesDocente();
+}
+
+// Exposición global para interoperabilidad en navegador
+window.go = go;
+window.logout = logout;
+window.start = start;
+window.next = next;
+window.pick = pick;
+window.cambiarAvatar = cambiarAvatar;
+window.verDetalleEstudiante = verDetalleEstudiante;
+window.cerrarModalEstudiante = cerrarModalEstudiante;
+window.cargarEstudiantesDocente = cargarEstudiantesDocente;
+
+// Delegación global de clics para navegación resiliente
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-go]");
+  if (el) {
+    e.preventDefault();
+    const v = el.getAttribute("data-go");
+    const o = el.getAttribute("data-op") || null;
+    go(v, o);
+  }
+});
+
+function render() {
+  applySize();
+  const views = {
+    login, register, home, guide, play, result, logros, perfil, audio,
+    docente_login, docente_panel
+  };
+  const currentViewFn = views[view] || login;
+  app.innerHTML = header() + `<main class="pg">${currentViewFn()}</main>` + (modalDetalleActivo ? modalEstudianteHTML() : "");
+  bind();
+}
+
+function bind() {
+  const f = document.getElementById("f");
+  if (f) {
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      if (view === "login") doLogin();
+      else if (view === "register") doReg();
+      else if (view === "docente_login") doDocenteLogin();
+    };
+  }
+}
+
+// ---- Vista 1: Login de Estudiante ----
+function login() {
+  return `<section class="hero">
+    <div>
+      <span class="tag">⭐ TU AVENTURA COMIENZA AQUÍ</span>
+      <h1 style="color:var(--ink)">¡Hola, explorador de números!</h1>
+      <p>Ingresa con tu documento, supera retos de aritmética y colecciona estrellas.</p>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:20px">
+        ${mascot(120)}
+        <div class="bubble">¡Qué bueno verte!<small>3° de primaria</small></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <form class="card center" id="f">
+        <div class="tag" style="background:var(--red);color:#fff">123</div>
+        <p style="color:var(--red);font-weight:800;font-size:.75em;margin:6px 0">ACCESO DE ESTUDIANTES</p>
+        <h2 style="font-size:1.9rem">Continúa aprendiendo</h2>
+        <p style="color:var(--mute);font-weight:700;font-size:.85em">Escribe tu número de documento para entrar.</p>
+        
+        <label style="text-align:left" for="doc">Número de documento</label>
+        <input id="doc" inputmode="numeric" maxlength="10" placeholder="10 dígitos" autocomplete="off" required>
+        <div class="err" id="err" role="alert"></div>
+        
+        <button class="btn block" type="submit">Iniciar sesión →</button>
+        <p style="font-size:.85em;font-weight:700;margin-top:14px">
+          ¿Aún no tienes una cuenta? <a href="#" data-go="register" onclick="go('register');return false" style="color:var(--blue)">Regístrate aquí</a>
+        </p>
+        
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+          <button type="button" class="btn alt small block" data-go="docente_login" onclick="go('docente_login')">👨‍🏫 Acceso Docente</button>
+        </div>
+      </form>
+
+      <div class="card rank">
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="av" style="background:var(--yellow);font-size:1.3rem">⭐</span>
+          <div>
+            <small style="color:var(--red);font-weight:800">TABLA DE HONOR</small>
+            <h3>Top Exploradores</h3>
+          </div>
+        </div>
+        <ul id="rank-list" style="margin-top:10px">
+          ${rankingList.length ? rankingList.map((r, i) => `
+            <li>
+              <span>${i + 1}</span>
+              <span class="n" style="background:${['#f2c230','#2aa3d6','#86ae35','#d92b45','#9b51e0'][i % 5]}">${r.nombre[0]}</span>
+              <span style="flex:1">${r.nombre} ${r.apellido || ''}</span>
+              <span style="color:#c99700">⭐ ${r.puntos} pts</span>
+            </li>
+          `).join("") : `<li style="color:var(--mute);justify-content:center">Cargando mejores puntajes...</li>`}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+}
+
+async function cargarRanking() {
+  try {
+    const res = await api("/api/ranking");
+    rankingList = res.ranking || [];
+    const el = document.getElementById("rank-list");
+    if (el) {
+      if (!rankingList.length) {
+        el.innerHTML = `<li style="color:var(--mute);justify-content:center">¡Sé el primer estudiante en el podio!</li>`;
+        return;
+      }
+      el.innerHTML = rankingList.map((r, i) => `
+        <li>
+          <span>${i + 1}</span>
+          <span class="n" style="background:${['#f2c230','#2aa3d6','#86ae35','#d92b45','#9b51e0'][i % 5]}">${r.nombre[0]}</span>
+          <span style="flex:1">${r.nombre} ${r.apellido || ''}</span>
+          <span style="color:#c99700">⭐ ${r.puntos} pts</span>
+        </li>
+      `).join("");
+    }
+  } catch (e) {}
+}
+
+async function doLogin() {
+  const d = document.getElementById("doc").value.trim();
+  const e = document.getElementById("err");
+  if (!/^\d{10}$/.test(d)) {
+    e.textContent = "Escribe exactamente 10 dígitos, solo números.";
+    return;
+  }
+  e.textContent = "Ingresando...";
+  try {
+    const data = await api("/api/estudiantes/login", {
+      method: "POST",
+      body: JSON.stringify({ documento: d })
+    });
+    token = data.token;
+    rol = "estudiante";
+    user = data.estudiante;
+    sessionStorage.setItem("ai_token", token);
+    sessionStorage.setItem("ai_rol", rol);
+    snd(780);
+    go("home");
+  } catch (err) {
+    e.textContent = err.message;
+  }
+}
+
+// ---- Vista 2: Registro de Estudiante ----
+function register() {
+  return `<section class="hero">
+    <div>
+      <span class="tag">⭐ APRENDER ES UNA AVENTURA</span>
+      <h1>¡Empieza tu aventura matemática!</h1>
+      <p>Crea tu cuenta institucional para practicar suma, resta, multiplicación y división.</p>
+      ${mascot(170)}
+    </div>
+    <form class="card" id="f">
+      <p style="color:var(--red);font-weight:800;font-size:.75em;margin:0">BIENVENIDO</p>
+      <h2 style="font-size:2rem">Crea tu cuenta de aprendizaje</h2>
+      <div class="row2">
+        <div>
+          <label for="nm">Nombre</label>
+          <input id="nm" placeholder="Escribe tu nombre" required>
+        </div>
+        <div>
+          <label for="ap">Apellido</label>
+          <input id="ap" placeholder="Escribe tu apellido" required>
+        </div>
+        <div>
+          <label for="ed">Edad</label>
+          <input id="ed" type="number" min="5" max="14" placeholder="Ej: 8 o 9" required>
+        </div>
+        <div>
+          <label for="dc">Número de documento</label>
+          <input id="dc" inputmode="numeric" maxlength="10" placeholder="10 dígitos" required>
+        </div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn block" type="submit">Regístrate y comenzar →</button>
+      <p class="center" style="font-weight:700;font-size:.85em;margin-top:14px">
+        ¿Ya tienes una cuenta? <a href="#" data-go="login" onclick="go('login');return false" style="color:var(--blue)">Iniciar sesión</a>
+      </p>
+    </form>
+  </section>`;
+}
+
+async function doReg() {
+  const g = i => document.getElementById(i).value.trim();
+  const e = document.getElementById("err");
+  const nombre = g("nm"), apellido = g("ap"), edad = Number(g("ed")), doc = g("dc");
+
+  if (!nombre || !apellido) { e.textContent = "Escribe tu nombre y tu apellido usando solo letras."; return; }
+  if (!Number.isInteger(edad) || edad < 5 || edad > 14) { e.textContent = "Escribe una edad válida entre 5 y 14 años."; return; }
+  if (!/^\d{10}$/.test(doc)) { e.textContent = "El documento debe tener exactamente 10 dígitos."; return; }
+
+  e.textContent = "Creando cuenta...";
+  try {
+    const data = await api("/api/estudiantes/registro", {
+      method: "POST",
+      body: JSON.stringify({ nombre, apellido, edad, documento: doc })
+    });
+    token = data.token;
+    rol = "estudiante";
+    user = data.estudiante; // Inicia con nivel=1, puntos=0, estrellas=0
+    sessionStorage.setItem("ai_token", token);
+    sessionStorage.setItem("ai_rol", rol);
+    snd(780);
+    go("home");
+  } catch (err) {
+    e.textContent = err.message;
+  }
+}
+
+// ---- Vista 3: Menú Principal / Dashboard Estudiante ----
+function home() {
+  return `<div class="center">
+    <p style="color:var(--red);font-weight:800;font-size:.75em;margin:0">TU AVENTURA DE HOY · 3° PRIMARIA</p>
+    <h1 style="font-size:clamp(2.4rem,7vw,3.4rem)">¡Hola, ${user.nombre}!</h1>
+    <p style="color:var(--mute);font-weight:700">¿Qué operación quieres practicar hoy?</p>
+  </div>
+  <div class="ops">
+    ${Object.entries(OPS).map(([k, o]) => `
+      <button class="op" style="background:${o.c};box-shadow:0 8px 0 rgba(0,0,0,.18)" onclick="go('guide','${k}')">
+        <span class="sym">${o.s}</span>
+        <h3>${o.n}</h3>
+        <span>${o.d}</span>
+      </button>
+    `).join("")}
+  </div>
+  <div style="display:flex;justify-content:center;align-items:center;gap:10px">
+    ${mascot(100)}
+    <div class="bubble" style="color:var(--red)">
+      ¡Elige una operación matemática!
+      <small>Nivel ${user.nivel} · ⭐ ${user.estrellas} estrellas</small>
+    </div>
+  </div>`;
+}
+
+// ---- Vista 4: Guía Teórica Interactiva ----
+function guide() {
+  const o = OPS[op];
+  return `<div style="--tone:${o.c}">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+      <button class="back" onclick="go('home')" aria-label="Volver">‹</button>
+      <div>
+        <small style="color:var(--red);font-weight:800">GUÍA ANTES DE PRACTICAR</small>
+        <h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Aprendamos sobre ${o.n === "Suma" ? "la suma" : o.n === "Resta" ? "la resta" : o.n === "División" ? "la división" : "la multiplicación"}</h1>
+      </div>
+    </div>
+    <div class="guide">
+      <div>
+        <div style="display:flex;gap:14px;align-items:center">
+          <span class="bigsym">${o.s}</span>
+          <div>
+            <small style="color:var(--tone);font-weight:800">CONCEPTO CLAVE</small>
+            <h3>¿Qué significa ${o.n.toLowerCase()}?</h3>
+            <p style="margin:6px 0;color:var(--mute);font-weight:700;font-size:.9em">${o.def}</p>
+          </div>
+        </div>
+      </div>
+      <div style="grid-row:span 2">
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="tag" style="background:var(--tone);color:#fff">1·2·3</span>
+          <div>
+            <h3>Paso a paso</h3>
+            <small style="color:var(--mute);font-weight:700">Sigue este orden para resolverlo con facilidad.</small>
+          </div>
+        </div>
+        ${o.steps.map((s, i) => `<div class="step"><b>${i + 1}</b>${s}</div>`).join("")}
+      </div>
+      <div>
+        <small style="color:var(--tone);font-weight:800">EJEMPLO RESUELTO</small>
+        <p style="margin:2px 0;font-weight:700;font-size:.85em">Observa con atención:</p>
+        <div class="eq">${o.ex.split(" = ")[0]} = <i>${o.r}</i></div>
+        <div class="tip">⭐ <b>Consejo:</b> ${o.tip}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:20px">
+      <button class="btn alt" onclick="go('home')">Volver al menú</button>
+      <button class="btn" onclick="start()">Comenzar reto (5 preguntas) →</button>
+    </div>
+  </div>`;
+}
+
+// ---- Vista 5: Reto Interactivo (5 preguntas) ----
+function start() {
+  Q = { i: 0, ok: 0, bad: 0, q: makeQ(op), done: false, hint: false, wrong: [], hadErr: false };
+  go("play");
+}
+
+function play() {
+  const o = OPS[op], q = Q.q;
+  return `<div style="max-width:760px;margin:0 auto">
+    <div class="prog">
+      <button class="back" onclick="go('guide')" aria-label="Salir">‹</button>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:.75em;margin-bottom:4px">
+          <span>Pregunta ${Q.i + 1} de 5</span>
+          <span style="color:var(--green)">¡Tú puedes lograrlo!</span>
+        </div>
+        <div class="bar"><i style="width:${((Q.i + (Q.done ? 1 : 0)) / 5) * 100}%"></i></div>
+      </div>
+      <span class="pill">⭐ ${user.estrellas}</span>
+    </div>
+    <div class="side">
+      <div class="note" style="transform:rotate(-3deg)">
+        <span style="color:var(--yellow)">✦</span>
+        <div style="color:var(--red);font-size:1.1rem">¡Concéntrate!</div>
+        <small>Lee con calma y selecciona tu respuesta.</small>
+      </div>
+      <div class="card q">
+        <span class="chip">${o.n.toUpperCase()}</span>
+        <p style="font-weight:700;color:var(--mute);margin:0">¿Cuál es el resultado?</p>
+        <div class="eq">${q.t} = <i>${Q.done ? q.r : "?"}</i></div>
+        <div class="opts">
+          ${q.o.map(v => `
+            <button class="opt ${Q.done && v === q.r ? "ok" : ""} ${Q.wrong.includes(v) ? "bad" : ""}" 
+              ${Q.done || Q.wrong.includes(v) ? "disabled" : ""} onclick="pick(${v})">${v}</button>
+          `).join("")}
+        </div>
+        <div class="fb ${Q.done ? "ok" : "bad"}" aria-live="polite">
+          ${Q.done ? q.msg : Q.wrong.length ? "Casi lo tienes. Revisa la operación e inténtalo de nuevo." : ""}
+        </div>
+        ${Q.done ? `
+          <button class="btn block" id="btn-next" onclick="next()">
+            ${Q.i === 4 ? "Finalizar reto y guardar →" : "Siguiente pregunta →"}
+          </button>
+        ` : ""}
+      </div>
+      <div>
+        <button class="note" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center" onclick="Q.hint=true;render()">
+          <span class="av" style="background:var(--yellow)">💡</span>
+          <span>¿Necesitas ayuda?<small>Ver una pista</small></span>
+        </button>
+        ${Q.hint ? `<div class="note">${q.h}</div>` : ""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function pick(v) {
+  if (Q.done) return;
+  if (v === Q.q.r) {
+    Q.done = true;
+    if (!Q.hadErr) Q.ok++;
+    snd(880, 0.25);
+  } else {
+    Q.wrong.push(v);
+    if (!Q.hadErr) {
+      Q.bad++;
+      Q.hadErr = true;
+    }
+    snd(200, 0.25);
+  }
+  render();
+}
+
+async function next() {
+  if (Q.i === 4) {
+    const btn = document.getElementById("btn-next");
+    if (btn) { btn.disabled = true; btn.textContent = "Guardando en el servidor..."; }
+    try {
+      // Guardar reto en MySQL mediante la API
+      const data = await api("/api/progreso", {
+        method: "POST",
+        body: JSON.stringify({
+          operacion: op,
+          aciertos: Q.ok,
+          errores: Q.bad
+        })
+      });
+      user = data.estudiante; // Actualiza el estado real desde MySQL
+      go("result");
+    } catch (err) {
+      alert("Atención al guardar progreso: " + err.message);
+      go("result");
+    }
+    return;
+  }
+  Q.i++;
+  Q.q = makeQ(op);
+  Q.done = false;
+  Q.hint = false;
+  Q.wrong = [];
+  Q.hadErr = false;
+  render();
+}
+
+// ---- Vista 6: Resumen de Lección ----
+function result() {
+  const o = OPS[op];
+  const estrellasGanadas = Q.ok * 3;
+  const puntosGanados = Q.ok * 10;
+  return `<div class="center" style="--tone:${o.c}">
+    <p style="color:var(--red);font-weight:800;font-size:.75em">LECCIÓN COMPLETADA</p>
+    <h1 style="font-size:clamp(2.4rem,8vw,3.6rem)">¡Excelente trabajo!</h1>
+    <p style="color:var(--mute);font-weight:700">Completaste el reto de ${o.n.toLowerCase()}. Tu esfuerzo te hace mejorar cada día.</p>
+    <div style="display:flex;justify-content:center;align-items:end;gap:10px;font-size:5rem;margin:10px 0">
+      ${mascot(140)} 🏆
+    </div>
+    <div class="stats">
+      <div class="stat"><b style="color:var(--green)">✔ ${Q.ok}</b>Aciertos</div>
+      <div class="stat"><b style="color:var(--red)">✖ ${Q.bad}</b>Errores</div>
+      <div class="stat"><b style="color:#c99700">⭐ +${estrellasGanadas}</b>Estrellas</div>
+    </div>
+    <p style="font-weight:700;font-size:.9em;color:var(--mute)">Ganaste <b>+${puntosGanados} puntos</b> en esta lección.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+      <button class="btn" onclick="start()">Repetir reto →</button>
+      <button class="btn alt" onclick="go('home')">Elegir otra operación</button>
+    </div>
+    <p style="margin-top:20px">
+      <a href="#" onclick="go('logros');return false" style="color:var(--ink);font-weight:800">🏅 Ver mis logros actualizados</a>
+    </p>
+  </div>`;
+}
+
+// ---- Vista 7: Mis Logros (Progreso Real) ----
+function logros() {
+  const t = user.puntos;
+  const lv = user.nivel;
+  const nxt = lv * 130 - t;
+  const totalAciertos = Object.values(user.progreso || {}).reduce((acc, p) => acc + (p.aciertos || 0), 0);
+
+  return `<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+    <button class="back" onclick="go('home')" aria-label="Volver">‹</button>
+    <div>
+      <small style="color:var(--red);font-weight:800">MI CAMINO DE APRENDIZAJE</small>
+      <h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">¡Mira tus avances, ${user.nombre}!</h1>
+    </div>
+  </div>
+  <div class="lvl">
+    <div class="badge">${lv}</div>
+    <div style="flex:1;min-width:200px">
+      <small>NIVEL ACTUAL</small>
+      <h2>¡Vas por un gran camino!</h2>
+      <div class="bar" style="margin:8px 0">
+        <i style="width:${Math.max(5, Math.min(100, 100 - (nxt / 130) * 100))}%"></i>
+      </div>
+      <small>Te faltan ${Math.max(0, nxt)} puntos para llegar al Nivel ${lv + 1}</small>
+    </div>
+    <div class="kpi">${t}<br><small>Puntos</small></div>
+    <div class="kpi">${user.estrellas}<br><small>Estrellas</small></div>
+    <div class="kpi">${totalAciertos}<br><small>Aciertos</small></div>
+  </div>
+  <h2 style="margin-top:26px;font-size:1.6rem">Progreso por operación</h2>
+  <div class="grid4">
+    ${Object.entries(OPS).map(([k, o]) => {
+      const p = user.progreso && user.progreso[k] ? user.progreso[k] : { aciertos: 0, errores: 0, puntos: 0, precision: 0 };
+      return `<div class="mini" style="--tone:${o.c}">
+        <b style="color:${o.c}">${o.s} ${o.n}</b>
+        <div class="row2" style="margin-top:10px">
+          <div class="stat"><b>${p.puntos}</b><small>puntos</small></div>
+          <div class="stat"><b>${p.aciertos}</b><small>aciertos</small></div>
+        </div>
+        <div style="margin-top:8px;font-size:.78em;font-weight:800;color:var(--mute)">Precisión: ${p.precision}%</div>
+        <div class="bar" style="margin-top:4px"><i style="width:${p.precision}%;background:${o.c}"></i></div>
+        <button class="btn" onclick="go('guide','${k}')">Practicar ${o.n} →</button>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+// ---- Vista 8: Perfil del Estudiante ----
+function perfil() {
+  const lv = user.nivel;
+  return `<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+    <button class="back" onclick="go('home')" aria-label="Volver">‹</button>
+    <div>
+      <small style="color:var(--red);font-weight:800">MI ESPACIO</small>
+      <h1 style="font-size:2.4rem">Mi perfil</h1>
+    </div>
+  </div>
+  <div class="prof">
+    <div class="card blue">
+      <span class="tag">NIVEL ${lv}</span>
+      <div class="av" style="margin-top:14px">${user.avatar || user.nombre[0].toUpperCase()}</div>
+      <small>ESTUDIANTE</small>
+      <h2>${user.nombre} ${user.apellido || ""}</h2>
+      <p style="font-weight:700;font-size:.9em;opacity:.9">Documento: ${user.numero_documento}</p>
+      <div class="bar"><i style="width:${((user.puntos % 130) / 130) * 100}%"></i></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="row2">
+        <div class="card info">
+          <h3>Información escolar</h3>
+          <div><span>Institución</span><b>Sagrado Corazón de Jesús</b></div>
+          <div><span>Municipio</span><b>Aguachica, Cesar</b></div>
+          <div><span>Rol</span><b>Estudiante</b></div>
+          <div style="border:0"><span>Grado</span><b>3° de primaria</b></div>
+        </div>
+        <div class="card">
+          <h3>Elige tu avatar</h3>
+          <div class="avs">
+            ${["M", "MR", "7", "★"].map(a => `
+              <button class="${(user.avatar || user.nombre[0].toUpperCase()) === a ? "on" : ""}" onclick="cambiarAvatar('${a}')">${a}</button>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="row2">
+        <button class="card" style="text-align:left;font-weight:800;color:var(--ink)" onclick="go('audio')">
+          🔊 Audio y accesibilidad<br>
+          <small style="color:var(--mute)">Sonidos, música y tamaño del texto</small>
+        </button>
+        <button class="btn alt" style="color:var(--red)" onclick="logout()">↩ Cerrar sesión</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function cambiarAvatar(a) {
+  try {
+    const data = await api("/api/estudiantes/avatar", {
+      method: "PUT",
+      body: JSON.stringify({ avatar: a })
+    });
+    user = data.estudiante;
+    render();
+  } catch (err) {
+    alert("Error cambiando avatar: " + err.message);
+  }
+}
+
+// ---- Vista 9: Audio y Accesibilidad ----
+function audio() {
+  const sw = (k, t, s) => `
+    <button class="set" onclick="prefs.${k}=!prefs.${k};savePrefs();if('${k}'==='music')toggleMusic();render()" role="switch" aria-checked="${prefs[k]}">
+      <span style="text-align:left">${t}<br><small style="color:var(--mute);font-weight:700">${s}</small></span>
+      <span class="sw ${prefs[k] ? "on" : ""}"></span>
+    </button>
+  `;
+  return `<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+    <button class="back" onclick="go(rol==='docente'?'docente_panel':'perfil')" aria-label="Volver">‹</button>
+    <div>
+      <small style="color:var(--red);font-weight:800">PREFERENCIAS DEL DISPOSITIVO</small>
+      <h1 style="font-size:2.4rem">Audio y accesibilidad</h1>
+    </div>
+  </div>
+  <div class="row2" style="align-items:start">
+    <div style="display:grid;gap:14px">
+      <div class="card">
+        <h3>Audio</h3>
+        ${sw("audio", "Efectos de sonido", "Respuestas, botones y celebraciones")}
+        ${sw("music", "Música suave de fondo", "Acompañamiento relajante durante los retos")}
+      </div>
+      <div class="card">
+        <h3>Tamaño del texto</h3>
+        <div class="sizes">
+          ${[["s", "Pequeño", ".9em"], ["m", "Mediano", "1.2em"], ["l", "Grande", "1.5em"]].map(x => `
+            <button class="${prefs.size === x[0] ? "on" : ""}" style="font-size:${x[2]}" onclick="prefs.size='${x[0]}';savePrefs();applySize();render()">
+              A<br><small>${x[1]}</small>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+    <div class="prev">
+      <small>VISTA PREVIA</small>
+      <div class="av" style="background:var(--red)">12</div>
+      <h3>¡Así se verá tu texto!</h3>
+      <p>Aprender matemáticas con calma y alegría desarrolla tu pensamiento lógico cada día.</p>
+    </div>
+  </div>`;
+}
+
+// ---- Vista 10: Inicio de Sesión Docente ----
+function docente_login() {
+  return `<section class="hero" style="max-width:880px;margin:20px auto">
+    <div>
+      <span class="tag" style="background:#d9eaf7;color:var(--ink)">PANEL DOCENTE</span>
+      <h1 style="color:var(--ink)">Seguimiento y Progreso Escolar</h1>
+      <p>Acceso exclusivo para profesores de la <b>I.E. Sagrado Corazón de Jesús</b>. Monitorea el avance de los estudiantes de 3° de primaria.</p>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:20px">
+        <div class="bubble" style="color:var(--ink)">
+          Consulta los aciertos, errores y estrellas de tu grupo escolar en tiempo real.
+        </div>
+      </div>
+    </div>
+    <form class="card" id="f">
+      <div class="tag" style="background:var(--ink);color:#fff">DOCENTES</div>
+      <h2 style="font-size:1.8rem;margin-top:8px">Iniciar sesión</h2>
+      <p style="color:var(--mute);font-weight:700;font-size:.85em">Ingresa tus credenciales docentes asignadas.</p>
+      
+      <label for="doc-email">Correo institucional</label>
+      <input type="email" id="doc-email" placeholder="profesor@sagrado.edu.co" autocomplete="email" required>
+      
+      <label for="doc-pass">Contraseña</label>
+      <input type="password" id="doc-pass" placeholder="Tu contraseña" autocomplete="current-password" required>
+      
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn block" type="submit">Ingresar al Panel Docente →</button>
+      
+      <p class="center" style="margin-top:16px;font-weight:800;font-size:.85em">
+        <a href="#" data-go="login" onclick="go('login');return false" style="color:var(--blue)">← Volver al Acceso de Estudiantes</a>
+      </p>
+    </form>
+  </section>`;
+}
+
+async function doDocenteLogin() {
+  const correo = document.getElementById("doc-email").value.trim();
+  const clave = document.getElementById("doc-pass").value;
+  const e = document.getElementById("err");
+  e.textContent = "Verificando credenciales...";
+
+  try {
+    const data = await api("/api/docente/login", {
+      method: "POST",
+      body: JSON.stringify({ correo, contrasena: clave })
+    });
+    token = data.token;
+    rol = "docente";
+    user = data.docente;
+    sessionStorage.setItem("ai_token", token);
+    sessionStorage.setItem("ai_rol", rol);
+    sessionStorage.setItem("ai_docente", JSON.stringify(user));
+    go("docente_panel");
+  } catch (err) {
+    e.textContent = err.message;
+  }
+}
+
+// ---- Vista 11: Panel de Control del Docente ----
+function docente_panel() {
+  return `<div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+      <div>
+        <small style="color:var(--red);font-weight:800">I.E. SAGRADO CORAZÓN DE JESÚS · AGUACHICA</small>
+        <h1 style="font-size:clamp(1.8rem,5vw,2.4rem)">Panel de Seguimiento · 3° Primaria</h1>
+      </div>
+      <button class="btn alt small" onclick="go('audio')">🔊 Ajustes</button>
+    </div>
+
+    <!-- Barra de Ordenamiento y Filtros -->
+    <div class="doc-toolbar">
+      <div style="font-weight:800;color:var(--ink)">
+        Total estudiantes: <span class="badge-doc">${docenteEstudiantes.length}</span>
+      </div>
+      <div class="doc-sort-group">
+        <label for="sort-col" style="margin:0;font-size:.85em">Ordenar por:</label>
+        <select id="sort-col" onchange="docenteOrden=this.value;cargarEstudiantesDocente()">
+          <option value="puntos" ${docenteOrden === "puntos" ? "selected" : ""}>Puntos totales</option>
+          <option value="nivel" ${docenteOrden === "nivel" ? "selected" : ""}>Nivel</option>
+          <option value="estrellas" ${docenteOrden === "estrellas" ? "selected" : ""}>Estrellas</option>
+        </select>
+        <select id="sort-dir" onchange="docenteDir=this.value;cargarEstudiantesDocente()">
+          <option value="desc" ${docenteDir === "desc" ? "selected" : ""}>Mayor a menor ↓</option>
+          <option value="asc" ${docenteDir === "asc" ? "selected" : ""}>Menor a mayor ↑</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tabla de Estudiantes -->
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Estudiante</th>
+            <th>Documento</th>
+            <th>Nivel</th>
+            <th>Puntos</th>
+            <th>Estrellas</th>
+            <th style="text-align:right">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="doc-tbody">
+          ${docenteEstudiantes.length ? docenteEstudiantes.map(e => `
+            <tr>
+              <td>
+                <b style="color:var(--ink)">${e.nombre} ${e.apellido}</b>
+              </td>
+              <td><code>${e.numero_documento}</code></td>
+              <td><span class="badge-doc" style="background:#e8f4fc;color:var(--ink)">Nivel ${e.nivel}</span></td>
+              <td><b style="color:#c99700">⭐ ${e.puntos}</b></td>
+              <td><b style="color:var(--blue)">✨ ${e.estrellas}</b></td>
+              <td style="text-align:right">
+                <button class="btn small" style="background:var(--blue);box-shadow:none" onclick="verDetalleEstudiante(${e.id})">
+                  Ver progreso detallado →
+                </button>
+              </td>
+            </tr>
+          `).join("") : `
+            <tr>
+              <td colspan="6" style="text-align:center;color:var(--mute);padding:30px">
+                Cargando listado de estudiantes...
+              </td>
+            </tr>
+          `}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+async function cargarEstudiantesDocente() {
+  try {
+    const res = await api(`/api/docente/estudiantes?orden=${docenteOrden}&dir=${docenteDir}`);
+    docenteEstudiantes = res.estudiantes || [];
+    render();
+  } catch (err) {
+    alert("Error al cargar estudiantes: " + err.message);
+  }
+}
+
+async function verDetalleEstudiante(id) {
+  try {
+    const res = await api(`/api/docente/estudiantes/${id}`);
+    estudianteDetalle = res.estudiante;
+    modalDetalleActivo = true;
+    render();
+  } catch (err) {
+    alert("Error al cargar detalle del estudiante: " + err.message);
+  }
+}
+
+function cerrarModalEstudiante() {
+  modalDetalleActivo = false;
+  estudianteDetalle = null;
+  render();
+}
+
+// Modal con desglose de operaciones del estudiante seleccionado
+function modalEstudianteHTML() {
+  if (!estudianteDetalle) return "";
+  const e = estudianteDetalle;
+  return `<div class="modal-overlay" onclick="if(event.target===this)cerrarModalEstudiante()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="cerrarModalEstudiante()" aria-label="Cerrar">✕</button>
+      
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">
+        <div class="av" style="width:48px;height:48px;font-size:1.6rem;border-radius:14px">${e.avatar || e.nombre[0]}</div>
+        <div>
+          <h2 style="font-size:1.7rem">${e.nombre} ${e.apellido}</h2>
+          <small style="color:var(--mute);font-weight:700">Documento: ${e.numero_documento} · ${e.edad} años · 3° de primaria</small>
+        </div>
+      </div>
+
+      <div class="stats" style="max-width:100%;margin:14px 0 24px">
+        <div class="stat"><b style="color:var(--ink)">Nivel ${e.nivel}</b>Rango actual</div>
+        <div class="stat"><b style="color:#c99700">⭐ ${e.puntos}</b>Puntos acumulados</div>
+        <div class="stat"><b style="color:var(--blue)">✨ ${e.estrellas}</b>Estrellas ganadas</div>
+      </div>
+
+      <h3 style="font-size:1.3rem;margin-bottom:12px">Desglose por Operación Matemática</h3>
+      <div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+        ${(e.detalle || []).map(d => {
+          const o = OPS[d.clave] || { n: d.clave, s: "•", c: "#2aa3d6" };
+          return `<div class="mini" style="--tone:${o.c}">
+            <b style="color:${o.c}">${o.s} ${o.n}</b>
+            <div style="margin:10px 0 4px;font-size:.85em;font-weight:800">Precisión: <b>${d.precision}%</b></div>
+            <div class="bar" style="margin-bottom:10px"><i style="width:${d.precision}%;background:${o.c}"></i></div>
+            <div style="font-size:.82em;font-weight:700;line-height:1.6">
+              <div>Aciertos: <b style="color:var(--green)">${d.aciertos}</b></div>
+              <div>Errores: <b style="color:var(--red)">${d.errores}</b></div>
+              <div>Puntos: <b>${d.puntos}</b></div>
+              <div>Estrellas: <b>${d.estrellas}</b></div>
+              <div>Intentos: <b>${d.intentos}</b></div>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>
+
+      <div style="text-align:right;margin-top:24px">
+        <button class="btn alt" onclick="cerrarModalEstudiante()">Cerrar detalle</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ---- Cerrar Sesión ----
+function logout() {
+  token = null;
+  rol = null;
+  user = null;
+  sessionStorage.removeItem("ai_token");
+  sessionStorage.removeItem("ai_rol");
+  sessionStorage.removeItem("ai_docente");
+  go("login");
+}
+
+// ---- Inicialización del Sistema ----
+async function inicializar() {
+  applySize();
+  if (token && rol === "estudiante") {
+    try {
+      const data = await api("/api/estudiantes/yo");
+      user = data.estudiante;
+      view = "home";
+    } catch (e) {
+      logout();
+      return;
+    }
+  } else if (token && rol === "docente") {
+    try {
+      const stored = sessionStorage.getItem("ai_docente");
+      if (stored) user = JSON.parse(stored);
+      view = "docente_panel";
+    } catch (e) {
+      logout();
+      return;
+    }
+  } else {
+    view = "login";
+  }
+  render();
+  if (view === "login") cargarRanking();
+  if (view === "docente_panel") cargarEstudiantesDocente();
+}
+
+inicializar();
+</script>
+</body>
+</html>
